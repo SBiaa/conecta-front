@@ -5,12 +5,51 @@ import { put } from '@vercel/blob/client'
 import { Upload, Star, Trash2, X, Play } from 'lucide-react'
 import { apiGet, apiPost, apiPut, apiDelete } from '../../lib/api'
 import { reduzirFoto } from '../../lib/imagem'
-import type { MidiaViagem } from '../../lib/viagem'
+import { miniaturaDoDrive, type MidiaViagem } from '../../lib/viagem'
 import Avatar from '../../components/Avatar'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import styles from './viagem.module.css'
 
 type Envio = { nome: string; porcentagem: number }
+
+type RespostaEnvio =
+  | { destino: 'blob'; token: string; pathname: string; tamanhoMaximo: number }
+  | { destino: 'drive'; sessao: string; nomeArquivo: string; tamanhoMaximo: number }
+
+// Manda o vídeo direto pro Google Drive, no endereço que a API abriu. Devolve o
+// id do arquivo quando o navegador consegue ler a resposta do Google (senão a
+// API acha o vídeo pelo nome).
+function enviarParaODrive(sessao: string, arquivo: File, aoProgredir: (porcentagem: number) => void) {
+  return new Promise<string | null>((resolve, reject) => {
+    const xhr = new XMLHttpRequest()
+    xhr.open('PUT', sessao)
+    xhr.setRequestHeader('Content-Type', arquivo.type)
+    xhr.upload.onprogress = (e) => {
+      if (e.lengthComputable) aoProgredir(Math.round((e.loaded / e.total) * 100))
+    }
+    xhr.onload = () => {
+      if (xhr.status >= 200 && xhr.status < 300) {
+        try {
+          resolve(JSON.parse(xhr.responseText).id ?? null)
+        } catch {
+          resolve(null)
+        }
+      } else {
+        reject(new Error(`Não foi possível enviar "${arquivo.name}". Tente de novo.`))
+      }
+    }
+    xhr.onerror = () => reject(new Error(`A internet caiu no envio de "${arquivo.name}". Tente de novo.`))
+    xhr.send(arquivo)
+  })
+}
+
+// Miniatura do vídeo do Drive; enquanto o Drive processa, fica o fundo escuro.
+function MiniaturaDrive({ driveId, alt }: { driveId: string; alt: string }) {
+  const [falhou, setFalhou] = useState(false)
+  if (falhou) return <span className={styles.miniaturaVazia} />
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={miniaturaDoDrive(driveId)} alt={alt} loading="lazy" referrerPolicy="no-referrer" onError={() => setFalhou(true)} />
+}
 
 function Estrelas({ nota, aoDarNota }: { nota: number | null | undefined; aoDarNota?: (n: number | null) => void }) {
   return (
@@ -61,17 +100,24 @@ export default function AbaGaleria({ viagemId, ehAdmin }: { viagemId: number; eh
     const atualizar = (porcentagem: number) =>
       setEnvios((lista) => lista.map((e) => (e.nome === original.name ? { ...e, porcentagem } : e)))
 
-    const { token, pathname, tamanhoMaximo } = await apiPost<{ token: string; pathname: string; tamanhoMaximo: number }>(
-      `/viagens/${viagemId}/midias/upload-token`,
-      { contentType: arquivo.type, nome: arquivo.name },
-    )
-    if (arquivo.size > tamanhoMaximo) {
+    const envio = await apiPost<RespostaEnvio>(`/viagens/${viagemId}/midias/upload-token`, {
+      contentType: arquivo.type,
+      nome: arquivo.name,
+      tamanho: arquivo.size,
+    })
+    if (arquivo.size > envio.tamanhoMaximo) {
       throw new Error(`"${original.name}" é grande demais. Envie um vídeo mais curto.`)
     }
 
-    const resultado = await put(pathname, arquivo, {
+    if (envio.destino === 'drive') {
+      const driveId = await enviarParaODrive(envio.sessao, arquivo, atualizar)
+      await apiPost(`/viagens/${viagemId}/midias`, { tipo: 'VIDEO', driveId, nomeArquivo: envio.nomeArquivo })
+      return
+    }
+
+    const resultado = await put(envio.pathname, arquivo, {
       access: 'public',
-      token,
+      token: envio.token,
       contentType: arquivo.type,
       multipart: arquivo.size > 8 * 1024 * 1024,
       onUploadProgress: ({ percentage }) => atualizar(Math.round(percentage)),
@@ -184,6 +230,11 @@ export default function AbaGaleria({ viagemId, ehAdmin }: { viagemId: number; eh
                 {midia.tipo === 'FOTO' ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={midia.url} alt={midia.legenda ?? `Foto de ${midia.autor.nome}`} loading="lazy" />
+                ) : midia.driveId ? (
+                  <>
+                    <MiniaturaDrive driveId={midia.driveId} alt={midia.legenda ?? `Vídeo de ${midia.autor.nome}`} />
+                    <span className={styles.iconeVideo}><Play size={28} fill="currentColor" /></span>
+                  </>
                 ) : (
                   <>
                     <video src={`${midia.url}#t=0.1`} preload="metadata" muted playsInline />
@@ -210,6 +261,14 @@ export default function AbaGaleria({ viagemId, ehAdmin }: { viagemId: number; eh
             {aberta.tipo === 'FOTO' ? (
               // eslint-disable-next-line @next/next/no-img-element
               <img src={aberta.url} alt={aberta.legenda ?? ''} className={styles.midiaGrande} />
+            ) : aberta.driveId ? (
+              <iframe
+                src={aberta.url}
+                title={`Vídeo de ${aberta.autor.nome}`}
+                allow="autoplay; fullscreen"
+                allowFullScreen
+                className={`${styles.midiaGrande} ${styles.videoDrive}`}
+              />
             ) : (
               <video src={aberta.url} controls autoPlay playsInline className={styles.midiaGrande} />
             )}
