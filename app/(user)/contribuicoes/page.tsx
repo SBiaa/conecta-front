@@ -73,7 +73,7 @@ export default function ContribuicoesPage() {
     setErro(null)
     apiGet<Pagamento[]>('/me/pagamentos')
       .then(setPagamentos)
-      .catch(() => setErro('Não foi possível carregar as contribuições.'))
+      .catch(() => setErro('Não foi possível carregar os pagamentos.'))
   }, [tentativa])
 
   function copiarChavePix() {
@@ -102,7 +102,7 @@ export default function ContribuicoesPage() {
   if (erro) {
     return (
       <div className={styles.pagina}>
-        <h1 className={styles.titulo}>Minhas Contribuições</h1>
+        <h1 className={styles.titulo}>Meus Pagamentos</h1>
         {cartaoPix}
         <p className={styles.mensagemErro}>{erro}</p>
         <button type="button" className={styles.botaoTentar} onClick={() => setTentativa((n) => n + 1)}>
@@ -115,7 +115,7 @@ export default function ContribuicoesPage() {
   if (pagamentos === null) {
     return (
       <div className={styles.pagina}>
-        <h1 className={styles.titulo}>Minhas Contribuições</h1>
+        <h1 className={styles.titulo}>Meus Pagamentos</h1>
         {cartaoPix}
         <p className={styles.mensagem}>Carregando...</p>
       </div>
@@ -125,9 +125,9 @@ export default function ContribuicoesPage() {
   if (pagamentos.length === 0) {
     return (
       <div className={styles.pagina}>
-        <h1 className={styles.titulo}>Minhas Contribuições</h1>
+        <h1 className={styles.titulo}>Meus Pagamentos</h1>
         {cartaoPix}
-        <p className={styles.mensagem}>Nenhuma contribuição encontrada.</p>
+        <p className={styles.mensagem}>Nenhum pagamento encontrado.</p>
       </div>
     )
   }
@@ -139,7 +139,7 @@ export default function ContribuicoesPage() {
 
   return (
     <div className={styles.pagina}>
-      <h1 className={styles.titulo}>Minhas Contribuições</h1>
+      <h1 className={styles.titulo}>Meus Pagamentos</h1>
 
       {cartaoPix}
 

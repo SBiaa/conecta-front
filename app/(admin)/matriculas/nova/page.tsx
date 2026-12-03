@@ -133,6 +133,9 @@ export default function NovaMatriculaPage() {
   const searchParams = useSearchParams()
   const associadoIdParam = searchParams.get('associadoId')
   const turmaIdParam = searchParams.get('turmaId')
+  // Vindo direto do cadastro: a senha acabou de ser mostrada lá. Gerar outra
+  // aqui invalidaria a mensagem que a coordenação já pode ter enviado.
+  const acessoEnviadoNoCadastro = searchParams.get('acessoEnviado') === '1'
   const router = useRouter()
 
   // When turmaId param is given, we find the project, set projetoId, then need to
@@ -362,7 +365,9 @@ export default function NovaMatriculaPage() {
     // Dependente (criança) não tem login — quem acessa é o responsável.
     // Quem já tem matrícula já recebeu o acesso antes: não mexemos na senha
     // dela sem ninguém pedir (isso deixaria a senha antiga inválida).
-    const primeiraMatricula = (associadaSelecionada.matriculas?.length ?? 1) === 0
+    const primeiraMatricula =
+      (associadaSelecionada.matriculas?.length ?? 1) === 0 &&
+      !(acessoEnviadoNoCadastro && associadaSelecionada.id === associadoIdParam)
 
     try {
       await apiPatch(`/usuarios/${associadaSelecionada.id}`, {
@@ -728,9 +733,9 @@ export default function NovaMatriculaPage() {
             <p className={styles.sucesso}>Aluna matriculada!</p>
             {jaTinhaAcesso && (
               <p className={styles.mensagem}>
-                {associadaSelecionada?.nome} já tinha acesso ao aplicativo, então a senha dela não foi
-                alterada. Só gere um novo acesso se ela tiver perdido a senha — a senha antiga deixa de
-                valer.
+                {associadaSelecionada?.nome} já recebeu o acesso ao aplicativo, então a senha dela não
+                foi alterada. Só gere um novo acesso se ela não tiver recebido ou tiver perdido a senha
+                — a senha antiga deixa de valer.
               </p>
             )}
             <div className={styles.avisoSenhaAcoes}>

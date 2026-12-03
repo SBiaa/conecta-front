@@ -51,6 +51,13 @@ export type LinhaImportacao = {
   celularRepetido: boolean
 }
 
+// Miniatura gerada pelo próprio Drive. Logo depois do envio o Drive ainda está
+// processando o vídeo e a miniatura pode não existir: a galeria mostra um fundo
+// escuro com o ícone de play até ela aparecer.
+export function miniaturaDoDrive(driveId: string) {
+  return `https://drive.google.com/thumbnail?id=${encodeURIComponent(driveId)}&sz=w480`
+}
+
 export function linkDaViagem(codigo: string) {
   const origem = typeof window !== 'undefined' ? window.location.origin : ''
   return `${origem}/v/${codigo}`
@@ -63,6 +70,8 @@ export type MidiaViagem = {
   legenda: string | null
   criadoEm: string
   autor: Pessoa
+  // Vídeo guardado no Google Drive da ONG: a url é a página de reprodução do Drive.
+  driveId?: string | null
   nota?: number | null
   podeApagar: boolean
 }

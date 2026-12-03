@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useRouter, useSearchParams } from 'next/navigation'
 import { CircleCheck } from 'lucide-react'
@@ -56,6 +56,13 @@ export default function NovoAssociadoPage() {
   const [cadastrado, setCadastrado] = useState<{ id: string; nome: string } | null>(null)
   const [erro, setErro] = useState('')
   const [acesso, setAcesso] = useState<AcessoGerado | null>(null)
+  const resultadoRef = useRef<HTMLDivElement>(null)
+
+  // O formulário é limpo depois do cadastro e o resultado fica abaixo dele:
+  // sem rolar, a coordenação vê só um formulário vazio e acha que nada aconteceu.
+  useEffect(() => {
+    if (sucesso) resultadoRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }, [sucesso])
   const [copiado, setCopiado] = useState(false)
   const [similares, setSimilares] = useState<AssociadoSimilar[]>([])
   const [avisoDispensado, setAvisoDispensado] = useState(false)
@@ -333,6 +340,7 @@ export default function NovoAssociadoPage() {
           </button>
         </form>
 
+        <div ref={resultadoRef} />
         {acesso && (
           <div className={styles.avisoSenha}>
             <p className={styles.avisoSenhaTexto}>
@@ -372,7 +380,7 @@ export default function NovoAssociadoPage() {
             <p className={styles.cartaoSucessoTexto}>O próximo passo é matricular em uma turma.</p>
             <div className={styles.cartaoSucessoAcoes}>
               <Link
-                href={`/matriculas/nova?associadoId=${cadastrado.id}`}
+                href={`/matriculas/nova?associadoId=${cadastrado.id}&acessoEnviado=1`}
                 className={styles.botaoPrimarioLink}
               >
                 Matricular agora

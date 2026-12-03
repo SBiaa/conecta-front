@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { apiGet, apiPost } from '../../lib/api'
 import { formatarDiaCurto, type ViagemResumo } from '../../lib/viagem'
+import PainelGoogleDrive from './PainelGoogleDrive'
 import styles from './viagens.module.css'
 
 export default function ViagensAdminPage() {
@@ -34,6 +35,8 @@ export default function ViagensAdminPage() {
   return (
     <div className={styles.pagina}>
       <h1 className={styles.titulo}>Viagens</h1>
+
+      <PainelGoogleDrive />
 
       <form onSubmit={criar} className={styles.card}>
         <label className={styles.rotulo} htmlFor="nome-viagem">Nova viagem</label>

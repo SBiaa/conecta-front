@@ -404,7 +404,7 @@ export default function InicioPage() {
         </Link>
         <Link href="/contribuicoes" className={styles.atalho}>
           <Wallet size={30} />
-          <span>Contribuições</span>
+          <span>Pagamentos</span>
         </Link>
         {temViagem && (
           <Link href={temViagem} className={styles.atalho}>
