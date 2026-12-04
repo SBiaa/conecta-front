@@ -1,16 +1,10 @@
 (function () {
   var c = window.SITE || {};
 
-  // Quem já está logada (ex.: atalho na tela do celular) vai direto pro painel.
-  try {
-    var u = JSON.parse(localStorage.getItem("usuario") || "null");
-    if (u && localStorage.getItem("token")) {
-      location.replace(u.papel === "ADMIN" ? "/inicio-admin" : "/inicio");
-      return;
-    }
-  } catch (e) {}
+  // A home é sempre o site institucional, mesmo para quem já está logada.
+  // Quem quiser o painel usa o botão "Área da associada".
 
-  var $ = function (s) { return document.querySelector(s); };
+  var $ =function (s) { return document.querySelector(s); };
 
   document.getElementById("ano").textContent = new Date().getFullYear();
 
