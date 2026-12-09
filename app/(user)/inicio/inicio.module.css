@@ -75,6 +75,35 @@
   margin: 0;
 }
 
+/* Card do Desafio do Recesso ---------------------------------------------- */
+
+.desafioCard {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  background-color: var(--secondary);
+  border-radius: 14px;
+  padding: 1.1rem 1.25rem;
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  text-decoration: none;
+}
+
+.desafioCard:hover {
+  background-color: var(--secondary-dark);
+}
+
+.desafioTitulo {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+}
+
+.desafioTexto {
+  font-size: 0.9rem;
+  margin: 0;
+}
+
 /* Hoje --------------------------------------------------------------------- */
 
 .hoje {

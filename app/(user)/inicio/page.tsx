@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { FolderOpen, Wallet, User, GraduationCap, Bus, Baby } from 'lucide-react'
+import { FolderOpen, Wallet, User, GraduationCap, Bus, Baby, PartyPopper } from 'lucide-react'
 import { getUsuario } from '../../lib/auth'
 import { apiGet } from '../../lib/api'
 import { diaSemanaHoje } from '../../lib/dias'
@@ -68,6 +68,13 @@ type PostResumo = {
   conteudo: string
   criadoEm: string
   autor: { nome: string }
+}
+
+type StatusDesafio = {
+  config: { desafioInicio: string; desafioFim: string; desafioMinimoCheckins: number }
+  hoje: string
+  totalCheckins: number
+  completou: boolean
 }
 
 function primeiroNome(nome: string): string {
@@ -166,6 +173,7 @@ export default function InicioPage() {
   const [temFilhos, setTemFilhos] = useState(false)
   const [tentativa, setTentativa] = useState(0)
   const [posts, setPosts] = useState<PostResumo[]>([])
+  const [desafio, setDesafio] = useState<StatusDesafio | null>(null)
   const ehProfessor = usuario?.papel === 'PROFESSOR'
   const hoje = diaSemanaHoje()
 
@@ -209,6 +217,13 @@ export default function InicioPage() {
   useEffect(() => {
     apiGet<PostResumo[]>('/posts/feed?limit=3').then(setPosts).catch(() => {})
   }, [])
+
+  // Card de destaque do desafio: só pra associada, e só durante o período do
+  // recesso — some sozinho fora da janela, sem precisar de outro código.
+  useEffect(() => {
+    if (ehProfessor) return
+    apiGet<StatusDesafio>('/me/desafio-recesso').then(setDesafio).catch(() => {})
+  }, [ehProfessor])
 
   const nome = usuario?.nome ? primeiroNome(usuario.nome) : '...'
 
@@ -349,6 +364,22 @@ export default function InicioPage() {
               : 'Seu exame médico está marcado como não apto. Fale com a coordenação.'}
           </p>
         </div>
+      )}
+
+      {desafio && desafio.hoje >= desafio.config.desafioInicio && desafio.hoje <= desafio.config.desafioFim && (
+        <Link href="/desafio-recesso" className={styles.desafioCard}>
+          <PartyPopper size={28} />
+          <div>
+            <p className={styles.desafioTitulo}>
+              {desafio.completou ? 'Desafio do Recesso completo! 🎉' : 'Desafio do Recesso — Meu lugar tá guardado'}
+            </p>
+            <p className={styles.desafioTexto}>
+              {desafio.completou
+                ? 'Você garantiu a Figurinha do Recesso.'
+                : `${desafio.totalCheckins} de ${desafio.config.desafioMinimoCheckins} check-ins para completar`}
+            </p>
+          </div>
+        </Link>
       )}
 
       <h2 className={styles.tituloSecao}>Hoje</h2>

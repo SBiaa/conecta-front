@@ -1,0 +1,165 @@
+.pagina {
+  min-height: 100vh;
+  padding: 1.5rem;
+  background-color: var(--background);
+}
+
+.titulo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary);
+  margin: 0 0 0.4rem;
+}
+
+.subtitulo {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin: 0 0 1.25rem;
+  max-width: 540px;
+}
+
+/* ---------- aviso de bloqueio ---------- */
+
+.aviso {
+  background-color: #fff3e0;
+  border: 1px solid var(--border);
+  border-left-width: 5px;
+  border-left-color: var(--warning-text);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  max-width: 540px;
+}
+
+.avisoTexto {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--warning-text);
+  margin: 0 0 0.75rem;
+}
+
+.avisoBotao {
+  display: inline-block;
+  min-height: 44px;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #ffffff;
+  background-color: var(--primary);
+}
+
+.avisoBotao:hover {
+  background-color: var(--primary-dark);
+}
+
+/* ---------- progresso ---------- */
+
+.progresso {
+  background-color: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.25rem;
+  max-width: 540px;
+}
+
+.progressoTexto {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.progressoCompleto {
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--success-text);
+}
+
+/* ---------- grade de dias ---------- */
+
+.grade {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  gap: 0.6rem;
+  max-width: 620px;
+}
+
+.dia {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  min-height: 72px;
+  padding: 0.5rem;
+  background-color: #ffffff;
+  border: 2px solid var(--border);
+  border-radius: 14px;
+  color: var(--text-primary);
+  cursor: pointer;
+}
+
+.dia:hover:not(:disabled) {
+  border-color: var(--primary);
+  background-color: var(--primary-soft);
+}
+
+.diaNumero {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.diaData {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.diaHoje {
+  border-color: var(--secondary);
+}
+
+.diaMarcado {
+  background-color: var(--success-soft);
+  border-color: var(--success-text);
+  color: var(--success-text);
+}
+
+.diaMarcado .diaData {
+  color: var(--success-text);
+}
+
+.diaDesabilitado {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.dia:disabled {
+  cursor: default;
+}
+
+/* ---------- estados ---------- */
+
+.mensagem {
+  font-size: 1rem;
+  color: var(--text-secondary);
+}
+
+.mensagemErro {
+  font-size: 1rem;
+  color: var(--danger);
+}
+
+.botaoTentar {
+  margin-top: 0.6rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  background-color: #ffffff;
+  border: 2px solid var(--primary);
+  border-radius: var(--radius-pill);
+  color: var(--primary);
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
