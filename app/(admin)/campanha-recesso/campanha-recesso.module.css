@@ -1,0 +1,16 @@
+.linhaCampos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.linhaCampos .campo {
+  flex: 1;
+  min-width: 160px;
+}
+
+.nome {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--text-primary);
+}

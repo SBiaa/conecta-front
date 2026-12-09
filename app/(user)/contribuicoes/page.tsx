@@ -6,7 +6,10 @@ import { apiGet } from '../../lib/api'
 import { estaAtrasado, resumirPendencias } from '../../lib/pagamentos'
 import styles from './contribuicoes.module.css'
 
-const CHAVE_PIX = '06.659.481/0001-28'
+type ConfiguracaoCampanha = {
+  chavePix: string | null
+  pixCopiaCola: string | null
+}
 
 type Pagamento = {
   id: number
@@ -66,6 +69,7 @@ function getSituacao(pagamento: Pagamento): Situacao {
 export default function ContribuicoesPage() {
   const [pagamentos, setPagamentos] = useState<Pagamento[] | null>(null)
   const [erro, setErro] = useState<string | null>(null)
+  const [config, setConfig] = useState<ConfiguracaoCampanha | null>(null)
   const [chaveCopiada, setChaveCopiada] = useState(false)
   const [tentativa, setTentativa] = useState(0)
 
@@ -76,28 +80,35 @@ export default function ContribuicoesPage() {
       .catch(() => setErro('Não foi possível carregar os pagamentos.'))
   }, [tentativa])
 
+  useEffect(() => {
+    apiGet<ConfiguracaoCampanha>('/me/configuracao-campanha').then(setConfig).catch(() => {})
+  }, [])
+
   function copiarChavePix() {
-    navigator.clipboard.writeText(CHAVE_PIX).then(() => {
+    const valor = config?.pixCopiaCola || config?.chavePix
+    if (!valor) return
+    navigator.clipboard.writeText(valor).then(() => {
       setChaveCopiada(true)
       setTimeout(() => setChaveCopiada(false), 2000)
     }).catch(() => {})
   }
 
-  const cartaoPix = (
+  const cartaoPix = config?.chavePix ? (
     <div className={styles.pix}>
       <div className={styles.pixInfo}>
-        <span className={styles.pixLabel}>Pagar via Pix · Chave CNPJ</span>
-        <span className={styles.pixChave}>{CHAVE_PIX}</span>
+        <span className={styles.pixLabel}>Pagar via Pix</span>
+        <span className={styles.pixChave}>{config.chavePix}</span>
       </div>
       <button type="button" className={styles.pixBotao} onClick={copiarChavePix}>
         {chaveCopiada ? <Check size={16} /> : <Copy size={16} />}
         {chaveCopiada ? 'Copiada!' : 'Copiar chave'}
       </button>
       <p className={styles.pixPasso}>
-        Depois de pagar, avise a coordenação e envie o comprovante.
+        Você pode pagar dezembro e janeiro juntos (Pacote Recesso) de uma vez via Pix. Depois de
+        pagar, avise a coordenação e envie o comprovante.
       </p>
     </div>
-  )
+  ) : null
 
   if (erro) {
     return (
