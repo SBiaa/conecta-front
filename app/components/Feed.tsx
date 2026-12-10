@@ -7,6 +7,7 @@ import { getUsuario } from '../lib/auth'
 import PostInteracoes, { type TipoReacao } from './PostInteracoes'
 import Avatar from './Avatar'
 import ConfirmDialog from './ConfirmDialog'
+import Aniversariantes from './Aniversariantes'
 import styles from './Feed.module.css'
 
 type Alcance = 'GERAL' | 'PROJETO' | 'TURMA'
@@ -240,6 +241,8 @@ export default function Feed() {
           </button>
         )}
       </div>
+
+      <Aniversariantes />
 
       {escrevendo && (
       <div className={styles.cardForm}>

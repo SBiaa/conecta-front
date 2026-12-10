@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { ChevronLeft, ChevronRight, Lock } from 'lucide-react'
 import { apiGet } from '../../lib/api'
+import Constancia from '../../components/Constancia'
 import { comSinal, formatarMes, formatarNumero, mesAtualISO } from '../../lib/formato'
 import GraficoLinha from '../../components/GraficoLinha'
 import styles from './progresso.module.css'
@@ -139,6 +140,8 @@ export default function MeuProgressoPage() {
   return (
     <div className={styles.pagina}>
       <h1 className={styles.titulo}>Meu Progresso</h1>
+
+      <Constancia />
 
       <div className={styles.seletorMes}>
         <button

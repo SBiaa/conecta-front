@@ -9,9 +9,11 @@ import { logout } from '../../lib/auth'
 import { type Relatorio, rotuloSituacao } from '../../lib/saude'
 import FotoPerfil from '../../components/FotoPerfil'
 import ConfirmDialog from '../../components/ConfirmDialog'
+import FormularioEmergencia from '../../components/FormularioEmergencia'
+import type { Emergencia } from '../../lib/comunidade'
 import styles from './perfil.module.css'
 
-type Usuario = {
+type Usuario = Emergencia & {
   nome: string
   cpf: string
   fotoUrl: string | null
@@ -170,6 +172,8 @@ export default function PerfilPage() {
           </div>
         </dl>
       </div>
+
+      <FormularioEmergencia inicial={usuario} />
 
       <button className={styles.sair} onClick={() => setConfirmandoSaida(true)}>
         Sair

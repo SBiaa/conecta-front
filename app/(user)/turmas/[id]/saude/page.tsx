@@ -11,6 +11,9 @@ import {
   ROTULOS_DISPOSICAO,
   ROTULOS_DOR,
 } from '../../../../lib/saude'
+import DadosEmergencia, { temDadosDeEmergencia } from '../../../../components/DadosEmergencia'
+import type { Emergencia } from '../../../../lib/comunidade'
+import comunidade from '../../../../components/comunidade.module.css'
 import styles from './saude.module.css'
 
 type Registro = {
@@ -28,6 +31,7 @@ type AlunaSaude = {
   nome: string
   registrosNoPeriodo: number
   ultimoRegistro: Registro | null
+  emergencia: Emergencia
 }
 
 type SaudeTurma = {
@@ -123,6 +127,11 @@ export default function SaudeTurmaPage() {
                   </Link>
                   {registro && <span className={styles.quando}>{quando(registro.data)}</span>}
                 </div>
+
+                <details className={comunidade.emergencia}>
+                  <summary>Emergência{temDadosDeEmergencia(aluna.emergencia) ? '' : ' (nada informado)'}</summary>
+                  <DadosEmergencia dados={aluna.emergencia} />
+                </details>
 
                 {!registro ? (
                   <p className={styles.semRegistro}>Sem registros no período.</p>

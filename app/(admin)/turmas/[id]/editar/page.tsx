@@ -13,6 +13,7 @@ const turmaSchema = z.object({
   nome: z.string().min(1, 'Informe o nome'),
   projetoId: z.coerce.number({ message: 'Escolha um projeto' }),
   horario: z.string().min(1, 'Informe o horário'),
+  local: z.string().optional(),
   professorId: z.string().optional(),
 })
 
@@ -35,6 +36,7 @@ type TurmaDetalhe = {
   projetoId: number
   professorId: string | null
   horario: string | null
+  local: string | null
   dias: string[]
 }
 
@@ -85,6 +87,7 @@ export default function EditarTurmaPage() {
         setValue('nome', turma.nome)
         setValue('projetoId', turma.projetoId)
         setValue('horario', turma.horario ?? '')
+        setValue('local', turma.local ?? '')
         setValue('professorId', turma.professorId ?? '')
         setDiasSelecionados(turma.dias ?? [])
       })
@@ -113,6 +116,7 @@ export default function EditarTurmaPage() {
         nome: dados.nome,
         projetoId: dados.projetoId,
         horario: dados.horario,
+        local: dados.local ?? '',
         dias: diasSelecionados,
         professorId: dados.professorId || null,
       })
@@ -192,6 +196,11 @@ export default function EditarTurmaPage() {
               ))}
             </div>
             {erroDias && <span className={styles.erro}>{erroDias}</span>}
+          </div>
+
+          <div className={styles.campo}>
+            <label htmlFor="local">Local (opcional)</label>
+            <input type="text" id="local" placeholder="Piscina do clube" {...register('local')} />
           </div>
 
           <div className={styles.campo}>

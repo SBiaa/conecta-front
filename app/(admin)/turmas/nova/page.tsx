@@ -12,6 +12,7 @@ const turmaSchema = z.object({
   nome: z.string().min(1, 'Informe o nome'),
   projetoId: z.coerce.number({ message: 'Escolha um projeto' }),
   horario: z.string().min(1, 'Informe o horário'),
+  local: z.string().optional(),
   professorId: z.string().optional(),
 })
 
@@ -90,6 +91,7 @@ export default function NovaTurmaPage() {
         nome: dados.nome,
         projetoId: dados.projetoId,
         horario: dados.horario,
+        local: dados.local,
         dias: diasSelecionados,
         professorId: dados.professorId || undefined,
       })
@@ -143,6 +145,11 @@ export default function NovaTurmaPage() {
               ))}
             </div>
             {erroDias && <span className={styles.erro}>{erroDias}</span>}
+          </div>
+
+          <div className={styles.campo}>
+            <label htmlFor="local">Local (opcional)</label>
+            <input type="text" id="local" placeholder="Piscina do clube" {...register('local')} />
           </div>
 
           <div className={styles.campo}>
