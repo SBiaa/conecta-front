@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation'
 import {
   Home, Rss, Users, GraduationCap, FolderKanban, Wallet, User, CalendarCheck,
   ChevronDown, ChevronRight, PanelLeftClose, PanelLeftOpen, Menu, X, LayoutGrid, UserPlus, Bus,
-  PartyPopper, Megaphone,
+  PartyPopper, Megaphone, MessageCircleQuestion,
   type LucideIcon,
 } from 'lucide-react'
 import { apiGet } from '../lib/api'
@@ -30,6 +30,7 @@ const GESTAO: Item[] = [
   { label: 'Professoras', href: '/professores', icone: GraduationCap },
   { label: 'Financeiro', href: '/financeiro', icone: Wallet },
   { label: 'Avisos e eventos', href: '/agenda', icone: Megaphone },
+  { label: 'Enquetes e quizzes', href: '/enquetes-admin', icone: MessageCircleQuestion },
   { label: 'Viagens', href: '/viagens', icone: Bus },
   { label: 'Campanha Recesso', href: '/campanha-recesso', icone: PartyPopper },
 ]

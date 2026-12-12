@@ -2,12 +2,13 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { FolderOpen, Wallet, User, GraduationCap, Bus, Baby, PartyPopper, CalendarHeart, CalendarDays } from 'lucide-react'
+import { FolderOpen, Wallet, User, GraduationCap, Bus, Baby, PartyPopper, CalendarHeart, CalendarDays, MessageCircleQuestion } from 'lucide-react'
 import { getUsuario } from '../../lib/auth'
 import { apiGet } from '../../lib/api'
 import { diaSemanaHoje } from '../../lib/dias'
 import { resumirPendencias } from '../../lib/pagamentos'
 import AvisosAula from '../../components/AvisosAula'
+import ConviteEnquetes from '../../components/ConviteEnquetes'
 import MinhaSemana from '../../components/MinhaSemana'
 import LembreteDesafio from '../../components/LembreteDesafio'
 import RegistroDoDia from '../../components/RegistroDoDia'
@@ -256,6 +257,7 @@ export default function InicioPage() {
         <h1 className={styles.saudacao}>Olá, {nome} 👋</h1>
 
         <AvisosAula />
+        <ConviteEnquetes />
 
         <h2 className={styles.tituloSecao}>Hoje</h2>
 
@@ -314,6 +316,10 @@ export default function InicioPage() {
             <CalendarHeart size={30} />
             <span>Eventos</span>
           </Link>
+          <Link href="/enquetes" className={styles.atalho}>
+            <MessageCircleQuestion size={30} />
+            <span>Enquetes</span>
+          </Link>
           <Link href="/perfil" className={styles.atalho}>
             <User size={30} />
             <span>Perfil</span>
@@ -355,6 +361,7 @@ export default function InicioPage() {
       <h1 className={styles.saudacao}>Olá, {nome} 👋</h1>
 
       <AvisosAula />
+      <ConviteEnquetes />
 
       <div className={`${styles.situacao} ${variante}`}>
         {situacao.tipo === 'carregando' && (
@@ -500,6 +507,10 @@ export default function InicioPage() {
         <Link href="/eventos" className={styles.atalho}>
           <CalendarHeart size={30} />
           <span>Eventos</span>
+        </Link>
+        <Link href="/enquetes" className={styles.atalho}>
+          <MessageCircleQuestion size={30} />
+          <span>Enquetes</span>
         </Link>
         {temFilhos && (
           <Link href="/meus-filhos" className={styles.atalho}>
