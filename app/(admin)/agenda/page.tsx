@@ -1,7 +1,8 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import { apiDelete, apiGet, apiPost } from '../../lib/api'
+import { apiDelete, apiGet, apiPost, apiPut } from '../../lib/api'
+import { diaCurto } from '../../lib/calendario'
 import { type AvisoAula, type Evento, alcanceDoAviso, periodoDoAviso, quandoEvento } from '../../lib/comunidade'
 import { dataHojeISO } from '../../lib/formato'
 import ConfirmDialog from '../../components/ConfirmDialog'
@@ -11,6 +12,7 @@ import styles from '../../components/comunidade.module.css'
 type Projeto = { id: number; nome: string }
 type Turma = { id: number; nome: string; projeto: { nome: string } }
 type Apagar = { caminho: string; nome: string }
+type Feriado = { data: string; titulo: string; temAula: boolean }
 
 const AVISO_VAZIO = { titulo: '', texto: '', dataInicio: '', dataFim: '', alcance: '' }
 const EVENTO_VAZIO = { titulo: '', descricao: '', local: '', inicio: '', vagas: '' }
@@ -19,6 +21,7 @@ export default function AgendaPage() {
   const { avisar, toast } = useToast()
   const [avisos, setAvisos] = useState<AvisoAula[]>([])
   const [eventos, setEventos] = useState<Evento[]>([])
+  const [feriados, setFeriados] = useState<Feriado[]>([])
   const [projetos, setProjetos] = useState<Projeto[]>([])
   const [turmas, setTurmas] = useState<Turma[]>([])
   const [aviso, setAviso] = useState(() => ({ ...AVISO_VAZIO, dataInicio: dataHojeISO() }))
@@ -36,6 +39,7 @@ export default function AgendaPage() {
     const falhou = () => avisar('Não foi possível carregar a agenda.', 'erro')
     apiGet<AvisoAula[]>('/avisos').then(setAvisos).catch(falhou)
     apiGet<Evento[]>('/eventos').then(setEventos).catch(falhou)
+    apiGet<Feriado[]>('/calendario/feriados').then(setFeriados).catch(falhou)
   }, [versao, avisar])
 
   async function enviar(acao: () => Promise<unknown>, sucesso: string) {
@@ -74,6 +78,15 @@ export default function AgendaPage() {
       await apiPost('/eventos', { ...evento, inicio: new Date(evento.inicio).toISOString() })
       setEvento(EVENTO_VAZIO)
     }, 'Evento criado')
+  }
+
+  // Regra do calendário: feriado = sem aula. Marcar aqui libera a aula do dia.
+  function alternarFeriado(f: Feriado) {
+    const caminho = `/calendario/dias-com-aula/${f.data}`
+    enviar(
+      () => (f.temAula ? apiDelete(caminho) : apiPut(caminho, {})),
+      f.temAula ? `${f.titulo}: sem aula` : `${f.titulo}: vai ter aula`
+    )
   }
 
   return (
@@ -194,6 +207,24 @@ export default function AgendaPage() {
             </li>
           ))}
         </ul>
+      </section>
+
+      <section className={styles.bloco}>
+        <h2 className={styles.titulo}>Feriados</h2>
+        <div className={styles.cartao}>
+          <p className={styles.texto}>
+            Nos feriados do calendário não tem aula, e isso já aparece para todo mundo no app. Se num
+            feriado for ter aula, marque o dia aqui.
+          </p>
+          {feriados.map((f) => (
+            <label key={f.data} className={styles.opcao}>
+              <input type="checkbox" style={{ flexShrink: 0 }} checked={f.temAula} disabled={enviando} onChange={() => alternarFeriado(f)} />
+              <span>
+                <strong>{diaCurto(f.data)}</strong> · {f.titulo} — {f.temAula ? 'vai ter aula' : 'sem aula'}
+              </span>
+            </label>
+          ))}
+        </div>
       </section>
 
       <ConfirmDialog

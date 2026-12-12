@@ -1,0 +1,88 @@
+/* Calendário: a grade lembra o impresso (semana começa na segunda) e a cor
+   acompanha a campanha do mês (--cor-mes / --fundo-mes vêm da página). */
+.pagina {
+  --cor-mes: var(--primary);
+  --fundo-mes: var(--primary-soft);
+  min-height: 100vh;
+  padding: 1.5rem;
+  max-width: 720px;
+}
+.paginaTitulo { margin: 0 0 1rem; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+.texto { margin: 0; font-size: 1rem; line-height: 1.45; color: var(--text-secondary); }
+
+.navegacao { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.75rem; }
+.mesNome { margin: 0; font-family: var(--font-display); font-size: 1.45rem; font-weight: 700; color: var(--cor-mes); text-align: center; }
+.seta { display: inline-flex; align-items: center; justify-content: center; width: 48px; height: 48px; border: 1px solid var(--border-strong); border-radius: var(--radius-pill); background: #ffffff; color: var(--cor-mes); cursor: pointer; }
+.seta:disabled { opacity: 0.5; cursor: default; }
+
+.campanha { margin-bottom: 1rem; padding: 1rem 1.15rem; border-radius: var(--radius-m); background: var(--fundo-mes); border-left: 6px solid var(--cor-mes); }
+.campanhaTitulo { margin: 0 0 0.2rem; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; color: var(--cor-mes); }
+.campanhaFrase { margin: 0; font-size: 1.05rem; line-height: 1.4; color: var(--text-primary); }
+
+.grade { width: 100%; border-collapse: separate; border-spacing: 3px; table-layout: fixed; }
+.grade th { padding: 0.35rem 0; font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; }
+.grade th.domingo { color: var(--danger); }
+.grade td { padding: 0; }
+
+.casa {
+  display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 0.2rem;
+  width: 100%; min-height: 56px; padding: 0.4rem 0.1rem;
+  border: 2px solid transparent; border-radius: var(--radius-s);
+  background: #ffffff; color: var(--text-primary);
+  font-family: inherit; cursor: pointer;
+}
+.casa:hover { border-color: var(--border-strong); }
+.numero { font-size: 1.15rem; font-weight: 700; line-height: 1; }
+.casaDomingo .numero { color: var(--danger); }
+.casaFeriado { background: var(--danger-soft); }
+.casaFeriado .numero { color: var(--danger); }
+.casaSemAula:not(.casaFeriado) { background: #f1f3f3; }
+.casaHoje { border-color: var(--cor-mes); }
+.casaHoje .numero { color: var(--cor-mes); }
+.casaSelecionada { background: var(--cor-mes); border-color: var(--cor-mes); }
+.casaSelecionada .numero { color: #ffffff; }
+.casaSelecionada .marcaAula { background: #ffffff; }
+
+.marcas { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 12px; }
+.marcaAula, .marcaEvento { display: inline-block; width: 9px; height: 9px; border-radius: 50%; }
+.marcaAula { background: var(--cor-mes); }
+.marcaEvento { background: var(--secondary); }
+.marcaTexto { font-size: 0.8rem; line-height: 1; }
+
+.legenda { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; margin: 0.75rem 0 1.25rem; padding: 0; list-style: none; font-size: 0.9rem; color: var(--text-secondary); }
+.legenda li { display: inline-flex; align-items: center; gap: 0.4rem; }
+.legendaFeriado { display: inline-flex; align-items: center; justify-content: center; min-width: 1.6rem; height: 1.4rem; border-radius: 6px; background: var(--danger-soft); color: var(--danger); font-weight: 700; font-size: 0.8rem; }
+
+.detalhe { padding: 1.1rem 1.25rem; border: 1px solid var(--border); border-radius: 14px; background: #ffffff; display: flex; flex-direction: column; gap: 0.6rem; }
+.detalheTitulo { margin: 0; font-size: 1.2rem; font-weight: 700; color: var(--cor-mes); }
+.detalheTitulo::first-letter { text-transform: uppercase; }
+.feriado { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--danger); }
+.data { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+.semAula { margin: 0; font-size: 1rem; font-weight: 600; color: var(--danger); }
+.aniversario { margin: 0; font-size: 1.1rem; font-weight: 700; color: var(--secondary-dark); }
+
+.itens { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 0.5rem; }
+.item { display: grid; grid-template-columns: 4.2rem 1fr; gap: 0.6rem; align-items: start; padding: 0.6rem 0.75rem; border-radius: var(--radius-s); background: var(--fundo-mes); }
+.itemEvento { background: #fdf4e3; }
+.itemHora { font-size: 1rem; font-weight: 700; color: var(--cor-mes); }
+.itemEvento .itemHora { color: var(--secondary-dark); }
+.itemNome { display: block; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+.itemDetalhe { display: block; font-size: 0.95rem; color: var(--text-secondary); }
+.itemCancelado { background: #f1f3f3; }
+.itemCancelado .itemNome, .itemCancelado .itemHora { color: var(--text-secondary); text-decoration: line-through; }
+.itemCancelado .itemDetalhe { color: var(--danger); font-weight: 700; }
+
+.aviso { padding: 0.75rem 1rem; border-radius: var(--radius-s); background: var(--warning-soft); border-left: 5px solid var(--warning); }
+.avisoTitulo { margin: 0 0 0.15rem; font-weight: 700; color: var(--warning-text); }
+
+.erroCaixa { display: flex; flex-direction: column; gap: 0.6rem; align-items: flex-start; margin-bottom: 1rem; }
+.botao { min-height: 44px; padding: 0 1.2rem; border: 2px solid var(--primary); border-radius: var(--radius-pill); background: var(--primary); color: #ffffff; font-weight: 700; cursor: pointer; }
+
+.rodape { margin: 1.5rem 0 0; font-size: 0.9rem; color: var(--text-secondary); text-align: center; }
+
+@media (max-width: 380px) {
+  .pagina { padding: 1rem 0.75rem; }
+  .grade { border-spacing: 2px; }
+  .casa { min-height: 50px; }
+  .numero { font-size: 1.05rem; }
+}

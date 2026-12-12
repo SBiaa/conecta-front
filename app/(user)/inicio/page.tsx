@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { FolderOpen, Wallet, User, GraduationCap, Bus, Baby, PartyPopper, CalendarHeart, MessageCircleQuestion } from 'lucide-react'
+import { FolderOpen, Wallet, User, GraduationCap, Bus, Baby, PartyPopper, CalendarHeart, CalendarDays, MessageCircleQuestion } from 'lucide-react'
 import { getUsuario } from '../../lib/auth'
 import { apiGet } from '../../lib/api'
 import { diaSemanaHoje } from '../../lib/dias'
@@ -12,6 +12,8 @@ import ConviteEnquetes from '../../components/ConviteEnquetes'
 import MinhaSemana from '../../components/MinhaSemana'
 import LembreteDesafio from '../../components/LembreteDesafio'
 import RegistroDoDia from '../../components/RegistroDoDia'
+import CartaoCalendario from '../../components/CartaoCalendario'
+import type { ResumoCalendario } from '../../lib/calendario'
 import styles from './inicio.module.css'
 
 type Pagamento = {
@@ -66,6 +68,8 @@ type TurmaProfessor = {
   projeto: { nome: string }
   totalAlunas: number
   temAulaHoje: boolean
+  /** Feriado ou recesso: por que não tem aula hoje. */
+  semAulaHoje: string | null
   chamadaFeitaHoje: boolean
 }
 
@@ -182,6 +186,7 @@ export default function InicioPage() {
   const [tentativa, setTentativa] = useState(0)
   const [posts, setPosts] = useState<PostResumo[]>([])
   const [desafio, setDesafio] = useState<StatusDesafio | null>(null)
+  const [calendario, setCalendario] = useState<ResumoCalendario | null>(null)
   const ehProfessor = usuario?.papel === 'PROFESSOR'
   const hoje = diaSemanaHoje()
 
@@ -226,6 +231,12 @@ export default function InicioPage() {
     apiGet<PostResumo[]>('/posts/feed?limit=3').then(setPosts).catch(() => {})
   }, [])
 
+  // Campanha do mês, feriados e eventos que vêm por aí. Se falhar, o cartão
+  // só não aparece.
+  useEffect(() => {
+    apiGet<ResumoCalendario>('/calendario/resumo').then(setCalendario).catch(() => {})
+  }, [])
+
   // Card de destaque do desafio: só pra associada, e só durante o período do
   // recesso — some sozinho fora da janela, sem precisar de outro código.
   useEffect(() => {
@@ -239,6 +250,7 @@ export default function InicioPage() {
     const turmasHoje = (turmasProfessor ?? [])
       .filter((t) => t.temAulaHoje)
       .sort((a, b) => (a.horario ?? '').localeCompare(b.horario ?? ''))
+    const semAulaProfessora = turmasProfessor?.find((t) => t.semAulaHoje)?.semAulaHoje ?? null
 
     return (
       <div className={styles.pagina}>
@@ -260,7 +272,7 @@ export default function InicioPage() {
           ) : turmasProfessor === null ? (
             <p className={styles.hojeVazio}>Carregando suas aulas...</p>
           ) : turmasHoje.length === 0 ? (
-            <p className={styles.hojeVazio}>Sem aulas hoje.</p>
+            <p className={styles.hojeVazio}>{semAulaProfessora ? `Sem aulas hoje. ${semAulaProfessora}.` : 'Sem aulas hoje.'}</p>
           ) : (
             turmasHoje.map((turma) => (
               <div key={turma.id} className={styles.hojeItem}>
@@ -281,6 +293,8 @@ export default function InicioPage() {
           )}
         </div>
 
+        <CartaoCalendario resumo={calendario} />
+
         <h2 className={styles.tituloSecao}>Acesso rápido</h2>
 
         <div className={styles.atalhos}>
@@ -294,6 +308,10 @@ export default function InicioPage() {
               <span>Viagem</span>
             </Link>
           )}
+          <Link href="/calendario" className={styles.atalho}>
+            <CalendarDays size={30} />
+            <span>Calendário</span>
+          </Link>
           <Link href="/eventos" className={styles.atalho}>
             <CalendarHeart size={30} />
             <span>Eventos</span>
@@ -330,6 +348,8 @@ export default function InicioPage() {
     .filter((m) => m.ativa)
     .flatMap((m) => m.turmas)
     .filter((t) => t.diasContratados.includes(hoje))
+  // Feriado ou recesso: as aulas de hoje não acontecem.
+  const semAulaHoje = calendario?.diaDeHoje?.semAula ?? null
 
   const totalRegistros = (frequencia ?? []).reduce((acc, f) => acc + f.totalRegistros, 0)
   const totalFaltas = (frequencia ?? []).reduce((acc, f) => acc + f.faltas, 0)
@@ -427,6 +447,8 @@ export default function InicioPage() {
           <p className={styles.hojeVazio}>Carregando suas aulas...</p>
         ) : turmasHoje.length === 0 ? (
           <p className={styles.hojeVazio}>Sem aula hoje.</p>
+        ) : semAulaHoje ? (
+          <p className={styles.hojeVazio}>Hoje não tem aula. {semAulaHoje}.</p>
         ) : (
           turmasHoje.map((turma, indice) => (
             <div key={indice} className={styles.hojeItem}>
@@ -457,6 +479,8 @@ export default function InicioPage() {
         </div>
       )}
 
+      <CartaoCalendario resumo={calendario} />
+
       <MinhaSemana turmas={(matriculas ?? []).filter((m) => m.ativa).flatMap((m) => m.turmas)} />
 
       <h2 className={styles.tituloSecao}>Acesso rápido</h2>
@@ -476,6 +500,10 @@ export default function InicioPage() {
             <span>Viagem</span>
           </Link>
         )}
+        <Link href="/calendario" className={styles.atalho}>
+          <CalendarDays size={30} />
+          <span>Calendário</span>
+        </Link>
         <Link href="/eventos" className={styles.atalho}>
           <CalendarHeart size={30} />
           <span>Eventos</span>
