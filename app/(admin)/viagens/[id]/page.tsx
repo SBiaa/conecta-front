@@ -9,11 +9,15 @@ import {
   deInputDataHora,
   formatarDiaSemana,
   formatarHora,
+  NOME_SITUACAO,
   paraInputDataHora,
+  situacaoDaViagem,
+  viagemJaAconteceu,
   type ViagemDetalhe,
 } from '../../../lib/viagem'
 import Avatar from '../../../components/Avatar'
 import ConfirmDialog from '../../../components/ConfirmDialog'
+import BotaoSituacao from '../BotaoSituacao'
 import { ImportarLista, LinkDoGrupo } from './AcessoPeloLink'
 import styles from '../viagens.module.css'
 
@@ -53,6 +57,29 @@ function useAcao(recarregar: () => void) {
   return { erro, ocupado, executar }
 }
 
+function Situacao({ viagem, recarregar }: { viagem: ViagemDetalhe; recarregar: () => void }) {
+  const texto = !viagem.ativa
+    ? 'Não aparece no celular de ninguém e o link do grupo está parado. Só a coordenação vê.'
+    : viagemJaAconteceu(viagem)
+      ? 'A viagem já aconteceu, mas ainda aparece no celular de quem foi. Encerre quando não precisarem mais dela.'
+      : 'Aparece no celular de quem está na lista.'
+
+  return (
+    <section className={styles.card}>
+      <div className={styles.linha} style={{ alignItems: 'center', justifyContent: 'space-between' }}>
+        <h2 className={styles.secaoTitulo}>
+          Situação{' '}
+          <span className={`${styles.status} ${viagem.ativa ? styles.ativo : styles.inativo}`}>
+            {NOME_SITUACAO[situacaoDaViagem(viagem)]}
+          </span>
+        </h2>
+        <BotaoSituacao viagem={viagem} aoMudar={recarregar} />
+      </div>
+      <p className={styles.mensagem}>{texto}</p>
+    </section>
+  )
+}
+
 function DadosDaViagem({ viagem, recarregar }: { viagem: ViagemDetalhe; recarregar: () => void }) {
   const [form, setForm] = useState({
     nome: viagem.nome,
@@ -62,12 +89,11 @@ function DadosDaViagem({ viagem, recarregar }: { viagem: ViagemDetalhe; recarreg
     localSaida: viagem.localSaida ?? '',
     premio: viagem.premio ?? '',
     descricao: viagem.descricao ?? '',
-    ativa: viagem.ativa,
   })
   const [salvo, setSalvo] = useState(false)
   const { erro, ocupado, executar } = useAcao(recarregar)
   const campo = (nome: keyof typeof form) => ({
-    value: form[nome] as string,
+    value: form[nome],
     onChange: (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
       setSalvo(false)
       setForm({ ...form, [nome]: e.target.value })
@@ -117,17 +143,6 @@ function DadosDaViagem({ viagem, recarregar }: { viagem: ViagemDetalhe; recarreg
         <label className={`${styles.rotulo} ${styles.cheio}`}>
           Sobre a viagem
           <textarea className={styles.campo} {...campo('descricao')} />
-        </label>
-        <label className={styles.check}>
-          <input
-            type="checkbox"
-            checked={form.ativa}
-            onChange={(e) => {
-              setSalvo(false)
-              setForm({ ...form, ativa: e.target.checked })
-            }}
-          />
-          Viagem ativa (aparece pra quem vai)
         </label>
       </div>
       <div className={styles.rodapeForm}>
@@ -498,6 +513,7 @@ export default function OrganizarViagemPage() {
         </Link>
       </div>
 
+      <Situacao viagem={viagem} recarregar={carregar} />
       <DadosDaViagem viagem={viagem} recarregar={carregar} />
       <Participantes viagem={viagem} recarregar={carregar} />
       <LinkDoGrupo viagem={viagem} recarregar={carregar} />
@@ -514,7 +530,7 @@ export default function OrganizarViagemPage() {
       <ConfirmDialog
         aberto={confirmando}
         titulo="Apagar esta viagem?"
-        mensagem="Programação, avisos, lista e participantes serão apagados. Se já houver fotos, a viagem não pode ser apagada — desative em vez disso."
+        mensagem="Programação, avisos, lista e participantes serão apagados. Se já houver fotos, a viagem não pode ser apagada: encerre ou desative em vez disso."
         carregando={apagando}
         erro={erroApagar}
         onConfirmar={apagar}
