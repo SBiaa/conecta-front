@@ -6,6 +6,7 @@ import styles from './abas.module.css'
 
 const ABAS = [
   { label: 'Mensalidades', href: '/financeiro' },
+  { label: 'Lembretes', href: '/financeiro/lembretes' },
   { label: 'Atrasados', href: '/financeiro/atrasados' },
   { label: 'Inativadas', href: '/financeiro/inativadas' },
   { label: 'Vendas', href: '/financeiro/vendas' },

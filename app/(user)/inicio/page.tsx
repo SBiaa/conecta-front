@@ -2,11 +2,15 @@
 
 import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { FolderOpen, Wallet, User, GraduationCap, Bus, Baby, PartyPopper } from 'lucide-react'
+import { FolderOpen, Wallet, User, GraduationCap, Bus, Baby, PartyPopper, CalendarHeart } from 'lucide-react'
 import { getUsuario } from '../../lib/auth'
 import { apiGet } from '../../lib/api'
 import { diaSemanaHoje } from '../../lib/dias'
 import { resumirPendencias } from '../../lib/pagamentos'
+import AvisosAula from '../../components/AvisosAula'
+import MinhaSemana from '../../components/MinhaSemana'
+import LembreteDesafio from '../../components/LembreteDesafio'
+import RegistroDoDia from '../../components/RegistroDoDia'
 import styles from './inicio.module.css'
 
 type Pagamento = {
@@ -36,6 +40,7 @@ type ExameMedico = 'APTO' | 'NAO_APTO' | 'AGUARDANDO'
 type TurmaMatricula = {
   nome: string
   horario: string | null
+  local: string | null
   diasContratados: string[]
 }
 
@@ -75,6 +80,8 @@ type StatusDesafio = {
   hoje: string
   totalCheckins: number
   completou: boolean
+  diasMarcados: string[]
+  bloqueado: boolean
 }
 
 function primeiroNome(nome: string): string {
@@ -236,6 +243,8 @@ export default function InicioPage() {
       <div className={styles.pagina}>
         <h1 className={styles.saudacao}>Olá, {nome} 👋</h1>
 
+        <AvisosAula />
+
         <h2 className={styles.tituloSecao}>Hoje</h2>
 
         <div className={styles.hoje}>
@@ -283,6 +292,10 @@ export default function InicioPage() {
               <span>Viagem</span>
             </Link>
           )}
+          <Link href="/eventos" className={styles.atalho}>
+            <CalendarHeart size={30} />
+            <span>Eventos</span>
+          </Link>
           <Link href="/perfil" className={styles.atalho}>
             <User size={30} />
             <span>Perfil</span>
@@ -320,6 +333,8 @@ export default function InicioPage() {
   return (
     <div className={styles.pagina}>
       <h1 className={styles.saudacao}>Olá, {nome} 👋</h1>
+
+      <AvisosAula />
 
       <div className={`${styles.situacao} ${variante}`}>
         {situacao.tipo === 'carregando' && (
@@ -382,6 +397,15 @@ export default function InicioPage() {
         </Link>
       )}
 
+      {desafio &&
+        !desafio.bloqueado &&
+        desafio.hoje >= desafio.config.desafioInicio &&
+        desafio.hoje <= desafio.config.desafioFim && (
+          <LembreteDesafio marcouHoje={desafio.diasMarcados.includes(desafio.hoje)} />
+        )}
+
+      <RegistroDoDia />
+
       <h2 className={styles.tituloSecao}>Hoje</h2>
 
       <div className={styles.hoje}>
@@ -426,6 +450,8 @@ export default function InicioPage() {
         </div>
       )}
 
+      <MinhaSemana turmas={(matriculas ?? []).filter((m) => m.ativa).flatMap((m) => m.turmas)} />
+
       <h2 className={styles.tituloSecao}>Acesso rápido</h2>
 
       <div className={styles.atalhos}>
@@ -443,6 +469,10 @@ export default function InicioPage() {
             <span>Viagem</span>
           </Link>
         )}
+        <Link href="/eventos" className={styles.atalho}>
+          <CalendarHeart size={30} />
+          <span>Eventos</span>
+        </Link>
         {temFilhos && (
           <Link href="/meus-filhos" className={styles.atalho}>
             <Baby size={30} />

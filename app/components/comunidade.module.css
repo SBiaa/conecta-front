@@ -1,0 +1,50 @@
+/* Blocos usados no Início, no Mural, no Perfil e nas telas de saúde. */
+.titulo { font-size: 0.85rem; font-weight: 700; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 0.07em; margin: 0 0 1rem; }
+.bloco { margin-bottom: 2rem; }
+.cartao { background-color: #ffffff; border: 1px solid var(--border); border-radius: 14px; padding: 1.1rem 1.25rem; }
+.lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.75rem; }
+.aviso { background-color: var(--warning-soft); border: 1px solid var(--border); border-left: 5px solid var(--warning); border-radius: 14px; padding: 1rem 1.25rem; }
+.avisoTitulo { margin: 0 0 0.2rem; font-size: 1.1rem; font-weight: 700; color: var(--warning-text); }
+.forte { margin: 0 0 0.15rem; font-size: 1.05rem; font-weight: 700; color: var(--text-primary); }
+.texto { margin: 0; font-size: 0.95rem; font-weight: 400; line-height: 1.45; color: var(--text-secondary); white-space: pre-line; }
+
+.semana { display: grid; grid-template-columns: 4.5rem 1fr; gap: 0.75rem; padding: 0.9rem 0; border-top: 1px solid var(--border); }
+.semana:first-child { border-top: 0; padding-top: 0; }
+.semana:last-child { padding-bottom: 0; }
+.semanaDia { font-size: 1.15rem; font-weight: 700; color: var(--primary); }
+.hojeSelo { display: block; font-size: 0.75rem; font-weight: 700; color: var(--success-text); text-transform: uppercase; }
+
+.botao, .botaoContorno { display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 44px; padding: 0 1.2rem; border: 2px solid var(--primary); border-radius: var(--radius-pill); font-size: 0.95rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+.botao { background-color: var(--primary); color: #ffffff; }
+.botaoContorno { background-color: #ffffff; color: var(--primary); }
+.botao:disabled, .botaoContorno:disabled { opacity: 0.55; cursor: default; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem; margin-top: 0.8rem; }
+
+.opcao { display: flex; align-items: center; gap: 0.6rem; min-height: 44px; font-size: 0.95rem; color: var(--text-secondary); }
+.opcao input { width: 1.2rem; height: 1.2rem; }
+.selo { display: inline-block; margin: 0.4rem 0.4rem 0 0; padding: 0.35rem 0.8rem; border-radius: var(--radius-pill); background-color: var(--primary-soft); color: var(--primary-dark); font-size: 0.9rem; font-weight: 700; }
+
+.form { display: grid; gap: 0.85rem; }
+.campo { display: flex; flex-direction: column; gap: 0.3rem; }
+.campo label { font-size: 0.9rem; font-weight: 700; color: var(--text-secondary); }
+.campo input, .campo select, .campo textarea { min-height: 44px; padding: 0.5rem 0.75rem; border: 1px solid var(--border-strong); border-radius: var(--radius-s); background-color: #ffffff; color: var(--text-primary); font-family: inherit; }
+.erro { margin: 0; font-size: 0.95rem; font-weight: 600; color: var(--danger); }
+
+.pagina { min-height: 100vh; padding: 1.5rem; max-width: 720px; }
+.paginaTitulo { margin: 0 0 1.25rem; font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+
+/* Emergência e listas que abrem e fecham */
+.emergencia { margin-top: 0.75rem; font-size: 0.95rem; color: var(--text-primary); }
+.emergencia summary { min-height: 44px; display: list-item; align-content: center; font-weight: 700; color: var(--primary); cursor: pointer; }
+.emergencia p { margin: 0 0 0.3rem; }
+.emergencia a { color: var(--primary); font-weight: 700; }
+
+/* .lista zera a margem; quando é um bloco da página, o respiro volta. */
+.lista.bloco { margin-bottom: 2rem; }
+
+/* Registro do dia da associada: botões grandes, fáceis de tocar. */
+.grupo { border: none; margin: 0; padding: 0; min-width: 0; }
+.grupo legend { padding: 0; margin-bottom: 0.5rem; font-size: 0.95rem; font-weight: 700; color: var(--text-primary); }
+.escala { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.escolha { min-height: 48px; padding: 0.4rem 1rem; border: 2px solid var(--border-strong); border-radius: var(--radius-pill); background-color: #ffffff; color: var(--text-primary); font-family: inherit; font-size: 0.95rem; font-weight: 700; cursor: pointer; }
+.escolhaAtiva { border-color: var(--primary); background-color: var(--primary); color: #ffffff; }

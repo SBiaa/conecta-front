@@ -82,6 +82,11 @@ type Associado = {
   dataNascimento: string | null
   tomaMedicamento: boolean | null
   qualMedicamento: string | null
+  contatoEmergenciaNome: string | null
+  contatoEmergenciaTelefone: string | null
+  contatoEmergenciaParentesco: string | null
+  alergias: string | null
+  observacoesSaude: string | null
   cep: string | null
   logradouro: string | null
   numero: string | null
@@ -290,6 +295,11 @@ export default function PerfilAssociadoPage() {
   const [dataNascimentoEdit, setDataNascimentoEdit] = useState('')
   const [tomaMedicamentoEdit, setTomaMedicamentoEdit] = useState<'' | 'true' | 'false'>('')
   const [qualMedicamentoEdit, setQualMedicamentoEdit] = useState('')
+  const [emergenciaNomeEdit, setEmergenciaNomeEdit] = useState('')
+  const [emergenciaTelefoneEdit, setEmergenciaTelefoneEdit] = useState('')
+  const [emergenciaParentescoEdit, setEmergenciaParentescoEdit] = useState('')
+  const [alergiasEdit, setAlergiasEdit] = useState('')
+  const [observacoesSaudeEdit, setObservacoesSaudeEdit] = useState('')
   const [cepEdit, setCepEdit] = useState('')
   const [logradouroEdit, setLogradouroEdit] = useState('')
   const [numeroEdit, setNumeroEdit] = useState('')
@@ -653,6 +663,11 @@ export default function PerfilAssociadoPage() {
       associado.tomaMedicamento === true ? 'true' : associado.tomaMedicamento === false ? 'false' : ''
     )
     setQualMedicamentoEdit(associado.qualMedicamento ?? '')
+    setEmergenciaNomeEdit(associado.contatoEmergenciaNome ?? '')
+    setEmergenciaTelefoneEdit(associado.contatoEmergenciaTelefone ?? '')
+    setEmergenciaParentescoEdit(associado.contatoEmergenciaParentesco ?? '')
+    setAlergiasEdit(associado.alergias ?? '')
+    setObservacoesSaudeEdit(associado.observacoesSaude ?? '')
     setCepEdit(associado.cep ?? '')
     setLogradouroEdit(associado.logradouro ?? '')
     setNumeroEdit(associado.numero ?? '')
@@ -718,6 +733,11 @@ export default function PerfilAssociadoPage() {
         dataNascimento: dataNascimentoEdit || undefined,
         tomaMedicamento: tomaMedicamentoEdit === '' ? undefined : tomaMedicamentoEdit === 'true',
         qualMedicamento: qualMedicamentoEdit || undefined,
+        contatoEmergenciaNome: emergenciaNomeEdit,
+        contatoEmergenciaTelefone: emergenciaTelefoneEdit,
+        contatoEmergenciaParentesco: emergenciaParentescoEdit,
+        alergias: alergiasEdit,
+        observacoesSaude: observacoesSaudeEdit,
         cep: cepEdit || undefined,
         logradouro: logradouroEdit || undefined,
         numero: numeroEdit || undefined,
@@ -1060,6 +1080,22 @@ export default function PerfilAssociadoPage() {
                   : '—'}
               </dd>
             </div>
+            <div className={layout.dadoLargo}>
+              <dt>Contato de emergência</dt>
+              <dd>
+                {[associado.contatoEmergenciaNome, associado.contatoEmergenciaParentesco, associado.contatoEmergenciaTelefone]
+                  .filter(Boolean)
+                  .join(' · ') || '—'}
+              </dd>
+            </div>
+            <div>
+              <dt>Alergias</dt>
+              <dd>{associado.alergias || '—'}</dd>
+            </div>
+            <div>
+              <dt>Observações de saúde</dt>
+              <dd>{associado.observacoesSaude || '—'}</dd>
+            </div>
           </dl>
 
           {!associado.responsavel && (
@@ -1317,6 +1353,61 @@ export default function PerfilAssociadoPage() {
                 />
               </div>
             )}
+
+            <div className={styles.campo}>
+              <label htmlFor="emergenciaNomeEdit">Emergência: quem avisar</label>
+              <input
+                type="text"
+                id="emergenciaNomeEdit"
+                maxLength={300}
+                value={emergenciaNomeEdit}
+                onChange={(e) => setEmergenciaNomeEdit(e.target.value)}
+              />
+            </div>
+
+            <div className={styles.campo}>
+              <label htmlFor="emergenciaTelefoneEdit">Emergência: telefone</label>
+              <input
+                type="text"
+                id="emergenciaTelefoneEdit"
+                maxLength={300}
+                value={emergenciaTelefoneEdit}
+                onChange={(e) => setEmergenciaTelefoneEdit(e.target.value)}
+              />
+            </div>
+
+            <div className={styles.campo}>
+              <label htmlFor="emergenciaParentescoEdit">Emergência: parentesco</label>
+              <input
+                type="text"
+                id="emergenciaParentescoEdit"
+                maxLength={300}
+                value={emergenciaParentescoEdit}
+                onChange={(e) => setEmergenciaParentescoEdit(e.target.value)}
+              />
+            </div>
+
+            <div className={styles.campo}>
+              <label htmlFor="alergiasEdit">Alergias</label>
+              <input
+                type="text"
+                id="alergiasEdit"
+                maxLength={300}
+                value={alergiasEdit}
+                onChange={(e) => setAlergiasEdit(e.target.value)}
+              />
+            </div>
+
+            <div className={styles.campo}>
+              <label htmlFor="observacoesSaudeEdit">Observações de saúde</label>
+              <input
+                type="text"
+                id="observacoesSaudeEdit"
+                maxLength={300}
+                value={observacoesSaudeEdit}
+                onChange={(e) => setObservacoesSaudeEdit(e.target.value)}
+              />
+            </div>
 
             <div className={styles.campo}>
               <label htmlFor="cepEdit">CEP</label>
