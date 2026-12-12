@@ -1,0 +1,18 @@
+.cartao {
+  --cor-mes: var(--primary);
+  --fundo-mes: var(--primary-soft);
+  display: flex; flex-direction: column; gap: 0.75rem;
+  margin-bottom: 2rem; padding: 1.1rem 1.25rem;
+  border-radius: 14px; border: 1px solid var(--border); border-left: 6px solid var(--cor-mes);
+  background: #ffffff; color: var(--text-primary); text-decoration: none;
+}
+.cartao:hover { box-shadow: var(--shadow-card); }
+.topo { display: flex; gap: 0.75rem; align-items: flex-start; color: var(--cor-mes); }
+.topoTexto { min-width: 0; }
+.campanha { margin: 0 0 0.15rem; font-family: var(--font-display); font-size: 1.2rem; font-weight: 700; color: var(--cor-mes); }
+.frase { margin: 0; font-size: 0.98rem; line-height: 1.4; color: var(--text-secondary); }
+.lista { margin: 0; padding: 0.75rem 0 0; list-style: none; display: flex; flex-direction: column; gap: 0.45rem; border-top: 1px solid var(--border); }
+.item { display: grid; grid-template-columns: 5.6rem 1fr; gap: 0.5rem; font-size: 1rem; }
+.quando { font-weight: 700; color: var(--cor-mes); }
+.oque { color: var(--text-primary); }
+.verTudo { display: inline-flex; align-items: center; gap: 0.2rem; align-self: flex-end; font-weight: 700; color: var(--cor-mes); }
