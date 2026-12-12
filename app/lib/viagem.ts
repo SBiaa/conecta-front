@@ -13,6 +13,26 @@ export type ViagemResumo = {
   _count?: { participantes: number; midias: number }
 }
 
+export type SituacaoViagem = 'ativa' | 'encerrada' | 'desativada'
+
+export function viagemJaAconteceu(viagem: Pick<ViagemResumo, 'dataSaida' | 'dataRetorno'>) {
+  const fim = viagem.dataRetorno ?? viagem.dataSaida
+  return fim !== null && new Date(fim) < new Date()
+}
+
+// Fora do ar, é "encerrada" se já aconteceu e "desativada" se ainda não. A
+// mesma regra está em mensagemForaDoAr, no lib/acessoViagem.js da API.
+export function situacaoDaViagem(viagem: Pick<ViagemResumo, 'ativa' | 'dataSaida' | 'dataRetorno'>): SituacaoViagem {
+  if (viagem.ativa) return 'ativa'
+  return viagemJaAconteceu(viagem) ? 'encerrada' : 'desativada'
+}
+
+export const NOME_SITUACAO: Record<SituacaoViagem, string> = {
+  ativa: 'Ativa',
+  encerrada: 'Encerrada',
+  desativada: 'Desativada',
+}
+
 export type EventoViagem = {
   id: number
   inicio: string

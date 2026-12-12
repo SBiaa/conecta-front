@@ -1,10 +1,11 @@
 'use client'
 
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { apiGet, apiPost } from '../../lib/api'
-import { formatarDiaCurto, type ViagemResumo } from '../../lib/viagem'
+import { formatarDiaCurto, NOME_SITUACAO, situacaoDaViagem, viagemJaAconteceu, type ViagemResumo } from '../../lib/viagem'
+import BotaoSituacao from './BotaoSituacao'
 import PainelGoogleDrive from './PainelGoogleDrive'
 import styles from './viagens.module.css'
 
@@ -15,9 +16,13 @@ export default function ViagensAdminPage() {
   const [criando, setCriando] = useState(false)
   const [erro, setErro] = useState<string | null>(null)
 
-  useEffect(() => {
+  const carregar = useCallback(() => {
     apiGet<ViagemResumo[]>('/viagens').then(setViagens).catch((e: Error) => setErro(e.message))
   }, [])
+
+  useEffect(() => {
+    carregar()
+  }, [carregar])
 
   const criar = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -60,8 +65,8 @@ export default function ViagensAdminPage() {
 
       <ul className={styles.lista}>
         {viagens?.map((v) => (
-          <li key={v.id}>
-            <Link href={`/viagens/${v.id}`} className={styles.item}>
+          <li key={v.id} className={styles.item}>
+            <Link href={`/viagens/${v.id}`} className={styles.itemLink}>
               <div>
                 <p className={styles.nome}>{v.nome}</p>
                 <p className={styles.detalhe}>
@@ -74,11 +79,15 @@ export default function ViagensAdminPage() {
                     .filter(Boolean)
                     .join(' · ')}
                 </p>
+                {v.ativa && viagemJaAconteceu(v) && (
+                  <p className={styles.lembrete}>Já aconteceu, mas ainda aparece no celular de quem foi.</p>
+                )}
               </div>
               <span className={`${styles.status} ${v.ativa ? styles.ativo : styles.inativo}`}>
-                {v.ativa ? 'Ativa' : 'Desativada'}
+                {NOME_SITUACAO[situacaoDaViagem(v)]}
               </span>
             </Link>
+            <BotaoSituacao viagem={v} aoMudar={carregar} />
           </li>
         ))}
       </ul>

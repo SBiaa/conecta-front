@@ -83,7 +83,7 @@ export function LinkDoGrupo({ viagem, recarregar }: { viagem: ViagemDetalhe; rec
             {viagem.acessoAte
               ? `Vale até ${formatarDiaCurto(viagem.acessoAte)} (uma semana depois da volta).`
               : 'Vale enquanto a viagem estiver ativa. Coloque a data da volta para ele vencer sozinho.'}
-            {!viagem.ativa && ' A viagem está desativada: ninguém entra até ativar de novo.'}
+            {!viagem.ativa && ' A viagem está fora do ar: ninguém entra até ativar de novo.'}
           </p>
           {semCelular > 0 && (
             <p className={styles.erro}>

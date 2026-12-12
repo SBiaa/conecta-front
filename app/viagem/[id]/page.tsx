@@ -6,7 +6,7 @@ import { useParams } from 'next/navigation'
 import { CalendarClock, ListChecks, Camera, Trophy, Pencil } from 'lucide-react'
 import LayoutCompartilhado from '../../components/LayoutCompartilhado'
 import { apiGet } from '../../lib/api'
-import type { ViagemDetalhe } from '../../lib/viagem'
+import { NOME_SITUACAO, situacaoDaViagem, type ViagemDetalhe } from '../../lib/viagem'
 import AbaInformacoes from './AbaInformacoes'
 import AbaChecklist from './AbaChecklist'
 import AbaGaleria from './AbaGaleria'
@@ -80,7 +80,7 @@ function ConteudoViagem({ ehAdmin }: { ehAdmin: boolean }) {
         <div>
           <p className={styles.sobretitulo}>Viagem{viagem.destino ? ` · ${viagem.destino}` : ''}</p>
           <h1 className={styles.titulo}>{viagem.nome}</h1>
-          {!viagem.ativa && <span className={styles.selo}>Desativada</span>}
+          {!viagem.ativa && <span className={styles.selo}>{NOME_SITUACAO[situacaoDaViagem(viagem)]}</span>}
         </div>
         {ehAdmin && (
           <Link href={`/viagens/${viagem.id}`} className={styles.botaoSecundario}>
