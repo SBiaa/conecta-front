@@ -166,8 +166,8 @@ export default function MeuProgressoPage() {
 
       <p className={styles.aviso}>
         <Lock size={16} />
-        Sua professora registra sua saúde do dia (peso, disposição, dor) durante a aula, na balança
-        da turma. Fica visível pra você, pra ela e pra coordenação — pra poderem adaptar os
+        Você conta como está no dia (disposição e dor) pelo Início, e sua professora lança o peso na
+        balança da turma. Fica visível pra você, pra ela e pra coordenação — pra poderem adaptar os
         exercícios.
       </p>
 
@@ -228,7 +228,7 @@ export default function MeuProgressoPage() {
               <h2 className={styles.tituloCartao}>Como você esteve</h2>
               <p className={styles.vazio}>
                 {ehMesAtual
-                  ? 'Nada registrado ainda neste mês — sua professora lança isso durante a aula.'
+                  ? 'Nada registrado ainda neste mês — conte como você está pelo Início.'
                   : 'Nenhum registro neste mês.'}
               </p>
             </section>

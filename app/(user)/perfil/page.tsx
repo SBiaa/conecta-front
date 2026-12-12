@@ -10,6 +10,7 @@ import { type Relatorio, rotuloSituacao } from '../../lib/saude'
 import FotoPerfil from '../../components/FotoPerfil'
 import ConfirmDialog from '../../components/ConfirmDialog'
 import FormularioEmergencia from '../../components/FormularioEmergencia'
+import FormularioDados from '../../components/FormularioDados'
 import type { Emergencia } from '../../lib/comunidade'
 import styles from './perfil.module.css'
 
@@ -172,6 +173,8 @@ export default function PerfilPage() {
           </div>
         </dl>
       </div>
+
+      <FormularioDados inicial={usuario} aoSalvar={(dados) => setUsuario({ ...usuario, ...dados })} />
 
       <FormularioEmergencia inicial={usuario} />
 

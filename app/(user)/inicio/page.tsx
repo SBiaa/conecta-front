@@ -10,6 +10,7 @@ import { resumirPendencias } from '../../lib/pagamentos'
 import AvisosAula from '../../components/AvisosAula'
 import MinhaSemana from '../../components/MinhaSemana'
 import LembreteDesafio from '../../components/LembreteDesafio'
+import RegistroDoDia from '../../components/RegistroDoDia'
 import styles from './inicio.module.css'
 
 type Pagamento = {
@@ -402,6 +403,8 @@ export default function InicioPage() {
         desafio.hoje <= desafio.config.desafioFim && (
           <LembreteDesafio marcouHoje={desafio.diasMarcados.includes(desafio.hoje)} />
         )}
+
+      <RegistroDoDia />
 
       <h2 className={styles.tituloSecao}>Hoje</h2>
 
